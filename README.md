@@ -1,3 +1,4 @@
+"how to use mobile as PC speaker wirelessly"
 Bytex Audio – Apne phone ko PC ka wireless speaker aur mic banayein (100% Free, No Ads, Low Latency):
 
 Download Link: https://github.com/kumarr1500/bytex-audio/releases/latest
