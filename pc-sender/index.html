@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bytex Audio Sender</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #121212;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #00c853;
+    }
+    label {
+      font-size: 12px;
+      color: #aaaaaa;
+      display: block;
+      margin-bottom: 5px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #1e1e1e;
+      color: #fff;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    input#codeInput {
+      flex: 1;
+      font-size: 20px;
+      letter-spacing: 5px;
+      text-align: center;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #connectBtn {
+      background: #00c853;
+      color: #000;
+      white-space: nowrap;
+    }
+    #disconnectAllBtn {
+      background: #ff5252;
+      color: #fff;
+      display: none;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #ccc;
+      cursor: pointer;
+    }
+    #savedChips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .chip-connect {
+      color: #00c853;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .chip-del {
+      color: #888;
+      cursor: pointer;
+      font-weight: bold;
+      padding-left: 2px;
+    }
+    .chip-del:hover {
+      color: #ff5252;
+    }
+    #status {
+      padding: 9px;
+      border-radius: 8px;
+      background: #1e1e1e;
+      font-size: 13px;
+      text-align: center;
+      color: #ccc;
+    }
+    #deviceList {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .device-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e1e1e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 4px solid #ffb300;
+    }
+    .device-card.connected {
+      border-left-color: #00c853;
+    }
+    .device-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .device-code {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .device-state {
+      font-size: 12px;
+      color: #aaa;
+    }
+    .remove-btn {
+      background: #333;
+      color: #ff6b6b;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Bytex Audio Sender</h2>
+
+  <div>
+    <label for="audioDevice">1. PC Audio Capture (CABLE Output chunein)</label>
+    <select id="audioDevice"></select>
+  </div>
+
+  <div>
+    <label for="micOutputDevice">2. Reverse Mic Output (Phone mic kahan sunna/route karna hai)</label>
+    <select id="micOutputDevice"></select>
+  </div>
+
+  <div>
+    <label for="codeInput">3. Phone ka Fixed 6-Digit PIN daalein</label>
+    <div class="row">
+      <input id="codeInput" type="text" maxlength="6" placeholder="000000" inputmode="numeric" />
+      <button id="connectBtn">+ Add Device</button>
+    </div>
+  </div>
+
+  <label class="checkbox-row">
+    <input type="checkbox" id="autoReconnectChk" />
+    App kholte hi saved phones se Auto-Reconnect karein
+  </label>
+
+  <div id="savedChips"></div>
+
+  <div id="status">Ready.</div>
+
+  <div id="deviceList"></div>
+
+  <button id="disconnectAllBtn">Disconnect All Devices</button>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
